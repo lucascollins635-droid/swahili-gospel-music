@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NITAKUABUDU - Swahili Gospel</title>
+  <script src="https://unpkg.com/tone@14.7.77/build/Tone.js"></script>
+</head>
+<body style="background:#111; color:white; text-align:center; font-family:Arial;">
+
+<h1>🎵 NITAKUABUDU 🎵</h1>
+<p>
+Bwana wewe ni mwema<br>
+Ninakutukuza milele<br>
+Nitaimba sifa zako<br>
+Yesu wangu ni mwokozi
+</p>
+
+<button onclick="startMusic()" style="padding:15px; font-size:18px;">
+Play Worship
+</button>
+
+<script>
+let started = false;
+
+function startMusic() {
+  if(started) return;
+  started = true;
+
+  Tone.start();
+
+  const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+  const drum = new Tone.MembraneSynth().toDestination();
+
+  const chords = [
+    ["C4","E4","G4"],
+    ["G3","B3","D4"],
+    ["A3","C4","E4"],
+    ["F3","A3","C4"]
+  ];
+
+  let index = 0;
+
+  Tone.Transport.scheduleRepeat((time) => {
+    synth.triggerAttackRelease(chords[index % chords.length], "2n", time);
+    drum.triggerAttackRelease("C2", "8n", time);
+    index++;
+  }, "2n");
+
+  Tone.Transport.start();
+}
+</script>
+
+</body>
+</html>
